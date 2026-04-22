@@ -1,10 +1,15 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello ProductController!{% endblock %}
+{% block title %}All products{% endblock %}
 
 {% block body %}
 <a href="{{path('home_page')}}">Click to return to Home page</a>
 <div>
+<h5>
+    <a href="{{path('new_product')}}">
+        Add new Product
+    </a>
+</h5>
     <table>
         <thead>
             <tr>
@@ -18,7 +23,11 @@
             {% for product in products%}
                 <tr>
                     <td>{{product.id}}</td>    
-                    <td>{{product.name}}</td>    
+                    <td>
+                        <a href="{{ path('show_product', {'id': product.id}) }}">
+                            {{product.name}}
+                        </a>
+                    </td>    
                     <td>{{product.description}}</td>    
                     <td>{{product.size}}</td> 
                 </tr>
