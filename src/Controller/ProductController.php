@@ -24,7 +24,7 @@ final class ProductController extends AbstractController
         ]);
     }
 
-    #[Route('/product/{id<\d+>}', name: 'show_product')]
+    #[Route('/product/{id<\d+>}', name: 'product_show')]
     public function show(Product $product): Response
     {
         
@@ -51,12 +51,16 @@ final class ProductController extends AbstractController
     public function new(Request $request, EntityManagerInterface $manager): Response
     {
         $product = new Product();
-        $form = $this->createForm(ProductType::class, $product);
+        $form = $this->createForm(ProductType::class, $product,);
         $form->handleRequest($request);
-        if($form->isSubmitted()){
+        if($form->isSubmitted() && $form->isValid()) {
             $manager->persist($product);
             $manager->flush();
-            return $this->redirectToRoute('show_product', [
+            $this->addFlash(
+                'notice',
+                'Product added successfully!'
+            );
+            return $this->redirectToRoute('product_show', [
                 'id' => $product->getId()
             ]);
         }
@@ -64,6 +68,43 @@ final class ProductController extends AbstractController
         return $this->render('product/new.html.twig',[
             'form'=>$form
         ]);
+    }
+
+    #[Route('/product/{id<\d+>}/edit', name: 'product_edit')]
+    public function edit(Product $product, Request $request, EntityManagerInterface $manager): Response
+    {
+        $form = $this->createForm(ProductType::class, $product, ['is_edit' => true]);
+        $form->handleRequest($request);
+        if($form->isSubmitted() && $form->isValid()) {
+            $manager->flush();
+            $this->addFlash(
+                'notice',
+                'Product updated successfully!'
+            );
+            return $this->redirectToRoute('product_show', [
+                'id' => $product->getId()
+            ]);
+        }
+        return $this->render('product/edit.html.twig',[
+            'form'=>$form
+        ]);
+    }
+
+    #[Route('product/{id<\d+>}/delete', name: 'product_delete')]
+    public function delete(Product $product, Request $request, EntityManagerInterface $manager): Response
+    {
+        if($request->isMethod('POST')){
+            $manager->remove($product);
+            $manager->flush();
+            $this->addFlash(
+                'notice',
+                'Product deleted successfully!'
+            );
+            return $this->redirectToRoute('product_page');
+            // return $this->redirectToRoute('home_page');
+        }
+        
+        return $this->render('product/delete.html.twig', ['id' => $product->getId(), 'product' => $product]);
     }
 
 }

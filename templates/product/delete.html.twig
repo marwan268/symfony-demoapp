@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+{% block title %}
+    Delete product
+{% endblock %}
+
+{% block body %}
+    <h2>Delete Product</h2>
+    <h5>you sure you want to delete "{{product.name}}" with the id: "{{product.id}}"</h5>
+
+    <form method="POST">
+        <button>Yes</button>
+        <a href="{{path('product_show', {'id': id})}}">
+            No
+        </a>
+    </form>
+{% endblock %}

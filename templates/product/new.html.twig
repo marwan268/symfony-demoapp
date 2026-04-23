@@ -6,10 +6,5 @@
 
 {% block body %}
     <h1>Add new Product</h1>
-    {{ form_start(form) }}
-        {{ form_row(form.name) }}
-        {{ form_row(form.description) }}
-        {{ form_row(form.size) }}
-        {{ form_row(form.save, {'label': 'Save'}) }}
-    {{ form_end(form) }}
+    {{ include('product/_form.html.twig') }}
 {% endblock %}

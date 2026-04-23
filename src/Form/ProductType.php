@@ -16,7 +16,7 @@ class ProductType extends AbstractType
             ->add('name')
             ->add('description')
             ->add('size')
-            ->add('save', SubmitType::class, ['label' => 'Add new product'])
+            ->add('save', SubmitType::class, ['label' => $options['is_edit'] ? 'Update product' : 'Add new product'])
         ;
     }
 
@@ -24,6 +24,7 @@ class ProductType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Product::class,
+            'is_edit' => false,
         ]);
     }
 }

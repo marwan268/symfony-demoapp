@@ -22,6 +22,16 @@
             </tr>
         </tbody>
     </table>
+    <span>
+        <a href="{{ path('product_edit', {'id': product.id})}}">
+            Edit
+        </a>
+    </span>
+    <span>
+        <a href="{{ path('product_delete', {'id': product.id})}}">
+            Delete
+        </a>
+    </span>
     <h3>
     <a href="{{ path('product_page')}}">
         Show all products
